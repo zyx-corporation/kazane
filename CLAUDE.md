@@ -292,17 +292,20 @@ v0.9へ進む。詳細な順序・依存・Evidence・出口条件は
 
 | WI | 内容 | 状態 |
 |----|------|------|
-| WI-900 | v0.8外部試用ゲートを実観察で閉じる | 🔄 外部参加者待ち |
+| WI-900 | v0.8外部試用ゲートを実観察で閉じる | 🔄 外部参加者待ち（human gate runbook Gate A） |
 | WI-901 | backup/restoreと整合性検証 | ✅ done（round-trip 5テスト通過） |
 | WI-902 | 利用者・ロールモデル | ✅ done（migration v13・ADR-0004更新・role fixtures） |
 | WI-903 | ロール認可と監査の強制 | ✅ done（role-based authorize + 8テスト通過） |
-| WI-904 | first-run setupとdata/recovery案内 | 🔄 インストール版UIでbackup/diagnostics実機確認済み・別clean-user E2E待ち |
+| WI-904 | first-run setupとdata/recovery案内 | 🔄 インストール版UI確認済み・別clean-user E2E待ち（Gate B） |
 | WI-905 | diagnosticsとsupport export bundle | ✅ done（CLIとアプリUI、個人情報非含有検査済み） |
 | WI-906 | Chronicle Replay hardening | inbox（WI-900完了待ち） |
-| WI-907 | 署名・notarization・candidate配布経路 | ⏸ unsigned local DMG生成・検証済み、Developer ID／notarization待ち |
-| WI-908 | product・trust・support・pricing資料 | 🔄 draft作成済み・外部試用反映／承認待ち |
+| WI-907 | 署名・notarization・candidate配布経路 | ⏸ unsigned local DMG検証済み、Developer ID／notarization待ち（Gate C） |
+| WI-908 | product・trust・support・pricing資料 | 🔄 claim補正済み・外部試用反映／承認待ち（Gate D） |
 | WI-909 | ADR-0014 Remote GUI境界の確定 | ✅ done（ADR Accepted/deferred・4前提条件明記） |
-| WI-910 | Product Candidate release rehearsal | inbox（WI-908完了後） |
+| WI-910 | Product Candidate release rehearsal | inbox（human gate runbook Gate A〜D完了後） |
+
+人間作業の手順、記録項目、完了判定は
+`docs/v0.9-human-gate-runbook.md` を正とする。
 
 Remote GUIはWI-909でADR境界を確定するだけで、v0.9の実装対象にしない。
 
