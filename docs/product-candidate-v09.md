@@ -3,7 +3,7 @@
 **Kazane / 風音 — Chronicle Work OS**
 バージョン: 0.9.0 Product Candidate draft
 開発: ZYX Corporation
-対象プラットフォーム: macOS 13.0以降（Apple Silicon・Intel 両対応）
+対象プラットフォーム: macOS 13.0以降（Apple Silicon 実機検証済み。Intel は未検証）
 
 > 現在は配布前のドラフトです。ソース実装は v0.9.0 ですが、署名・notarization・
 > clean-machine rehearsal は未完了で、公開用 v0.9 DMG はまだありません。
@@ -35,9 +35,10 @@ Work Item・Context Card・Handoff Note・Evidence Log の4つのデータ構造
 - **認可操作ログ**: すべての状態変更を actor・判定・理由付きで記録
 
 ### データ管理
-- **バックアップ/復元**: `kazane-agent backup/restore` による完全な SQLite コピー
+- **バックアップ**: Data Location 画面から整合性確認済みの SQLite コピーを作成
+- **復元**: アプリ終了後、文書化された手順または `kazane-agent restore` で実施
 - **整合性検証**: バックアップ時に自動で `PRAGMA integrity_check` を実行
-- **診断エクスポート**: サポート情報を JSON バンドルで出力（メールアドレス自動伏字）
+- **診断エクスポート**: Data Location 画面から、メール・氏名・本文・絶対パスを含まない JSON を出力
 
 ### Chronicle Replay
 - Work Item に紐づく Context・Events・Handoff・Evidence の時系列再生
@@ -84,7 +85,8 @@ Work Item・Context Card・Handoff Note・Evidence Log の4つのデータ構造
 ## システム要件
 
 - macOS 13.0 (Ventura) 以降
-- Apple Silicon または Intel Mac
+- Apple Silicon Mac（検証済み）
+- Intel Mac は候補ビルドと受入試験が完了するまで未検証
 - ディスク空き容量: 50MB 以上（データは別途）
 - インターネット接続: GitHub Issue 同期時のみ必要（任意機能）
 
@@ -94,7 +96,7 @@ Work Item・Context Card・Handoff Note・Evidence Log の4つのデータ構造
 
 候補ビルドの署名・notarization完了後、次の手順で検証します。
 
-1. `Kazane_0.9.0_aarch64.dmg`（Apple Silicon）または `Kazane_0.9.0_x64.dmg`（Intel）を開く
+1. 検証済みの `Kazane_0.9.0_aarch64.dmg`（Apple Silicon）を開く。Intel版は候補ビルドと受入試験の完了後に案内する
 2. `Kazane.app` を `/Applications` にドラッグ
 3. アプリを起動（初回は macOS の Gatekeeper 確認が表示される場合があります）
 4. 起動後、Start Guide（? ボタン）でオンボーディングを完了
@@ -120,4 +122,4 @@ Work Item・Context Card・Handoff Note・Evidence Log の4つのデータ構造
 | ロール認可の動作 | WI-903: 8テスト通過（`tests/test_control_plane.py::RoleAuthorizationTest`） |
 | MCP サーバー疎通 | WI-BAO-001: 9ツール全疎通・Handoff 永続化 E2E 確認済み |
 | Gmail→WI 自律実行 | WI-BAO-002: 講座申込メール WI-911 実運用 E2E 確認済み |
-| diagnostics 出力 | WI-905: `kazane-agent diagnostics` 実装、メールアドレス伏字確認済み |
+| アプリ内 backup/diagnostics | WI-904/905: インストール版で生成、SQLite整合性、個人情報非含有を確認済み |
